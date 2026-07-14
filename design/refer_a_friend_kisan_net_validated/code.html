@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Refer &amp; Earn | Kisan Net</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 20px;
+            width: 2px;
+            height: calc(100% - 40px);
+            background: linear-gradient(to bottom, #10B981, transparent);
+        }
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 3s ease-in-out infinite;
+        }
+        .nav-active-indicator {
+            position: absolute;
+            top: -12px;
+            width: 48px;
+            height: 48px;
+            background: #10B981;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            z-index: -1;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#10B981",
+                    "primary-container": "#D1FAE5",
+                    "on-primary-container": "#064E3B",
+                    "secondary": "#059669",
+                    "secondary-container": "#A7F3D0",
+                    "on-secondary-container": "#064E3B",
+                    "tertiary": "#34D399",
+                    "tertiary-container": "#ECFDF5",
+                    "background": "#F9FAFB",
+                    "surface": "#FFFFFF",
+                    "on-surface": "#111827",
+                    "on-surface-variant": "#4B5563",
+                    "outline": "#D1D5DB",
+                    "outline-variant": "#E5E7EB",
+                    "surface-container": "#F3F4F6",
+                    "surface-container-low": "#F9FAFB",
+                    "surface-container-high": "#E5E7EB",
+                    "surface-container-highest": "#D1D5DB",
+                    "surface-container-lowest": "#FFFFFF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-padding": "24px",
+                    "gutter": "16px",
+                    "section-margin": "32px",
+                    "card-gap": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "mono-data": ["Geist"],
+                    "title-md": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface/80 backdrop-blur-xl sticky top-0 z-50 border-b border-outline-variant/50 flex justify-between items-center px-container-padding py-unit w-full">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-on-surface hover:opacity-80 transition-opacity active:scale-95 duration-200">arrow_back</button>
+<h1 class="font-display-lg text-title-md font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Kisan Net</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto px-container-padding space-y-section-margin pt-gutter">
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-primary to-secondary p-8 text-center text-white shadow-xl shadow-primary/20">
+<div class="relative z-10 flex flex-col items-center">
+<div class="mb-6 w-24 h-24 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-md animate-pulse-subtle">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">featured_seasonal_and_gifts</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-2">Refer &amp; Earn</h2>
+<p class="font-title-md text-title-md">Get 1 Month Free for every friend you refer</p>
+<p class="font-body-sm text-body-sm mt-2 opacity-90">Share the joy of high-speed connectivity with your friends and family.</p>
+</div>
+</section>
+<!-- Referral Link Button (Standalone since code section removed) -->
+<section><div class="glass-card rounded-2xl p-6 space-y-4">
+<div class="space-y-2">
+<label class="font-label-caps text-on-surface-variant">Customer Email</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant/50 bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-sm" placeholder="Enter friend's email" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-on-surface-variant">Customer Phone Number</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant/50 bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-sm" placeholder="Enter friend's phone" type="tel"/>
+</div>
+<button class="w-full bg-primary text-white font-title-md py-4 rounded-2xl shadow-lg shadow-primary/20 flex items-center justify-center gap-3 active:scale-95 transition-transform duration-200">
+        Validate Referral
+    </button>
+<div class="pt-2 space-y-3">
+<div class="flex items-center gap-2 text-primary font-medium font-body-sm">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+            Referral Qualified
+        </div>
+<div class="flex items-center gap-2 text-error font-medium font-body-sm" style="color: #ba1a1a;">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+            Referral Rejected
+        </div>
+</div>
+</div></section>
+<!-- How It Works -->
+<section class="space-y-gutter">
+<h3 class="font-title-md text-title-md text-on-surface px-2">How it Works</h3>
+<div class="space-y-6 px-2">
+<!-- Step 1 -->
+<div class="flex gap-6 items-start relative step-line">
+<div class="z-10 w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg font-bold">Invite Friends</h4>
+<p class="font-body-sm text-on-surface-variant">Share your unique referral link with friends via WhatsApp, Email, or SMS.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-6 items-start relative step-line">
+<div class="z-10 w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">router</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg font-bold">They Join</h4>
+<p class="font-body-sm text-on-surface-variant">When your friend signs up for a Kisan Net connection using your referral link.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-6 items-start relative">
+<div class="z-10 w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">redeem</span>
+</div>
+<div>
+<h4 class="font-title-md text-body-lg font-bold">You Get Rewards</h4>
+<p class="font-body-sm text-on-surface-variant">You get 1 month of free internet once their connection is successfully activated.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Referral Status -->
+<section class="space-y-gutter">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-title-md text-title-md text-on-surface">Referral Status</h3>
+<span class="font-label-caps text-primary cursor-pointer hover:underline font-bold">VIEW ALL</span>
+</div>
+<div class="glass-card rounded-[24px] overflow-hidden border border-outline-variant/30 shadow-sm">
+<!-- Status Row 1 -->
+<div class="p-4 flex items-center justify-between border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant/30">
+<img alt="Ramesh" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG3Mg3oZ02jWQAPvDfiixngTSnrygSOGMtW4moMRKUSUs0R8wx4VBY16XuHntHJO6oTxZDqMyNsM5BPzrljjN-ETVUCKwba9xWdh0jcN3cbWyNQmMXINIL1hVseIb9YLTuTGkyz0_1mo433QBcRZrGJGjV2WcwJZ771zGC8qD6S0sz5q9qPa79kr4njohVliw-CiUMIJMwxRlE2ZsjAvi8ApkM007fHvYtX6ZOrm2_bWByUn0E2sTvQsGuQFxBHiuSWv9FbVrBqgMZ"/>
+</div>
+<div>
+<p class="font-title-md text-body-lg">Ramesh Kumar</p>
+<p class="font-body-sm text-on-surface-variant">Joined: 12 Oct</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary font-label-caps text-[10px] font-bold">SUCCESSFUL</span>
+<p class="font-mono-data text-primary font-bold mt-1">1 Month Free</p>
+</div>
+</div>
+<!-- Status Row 2 -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant/30">
+<img alt="Anita" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-O5nOb4RnLjtXqXQUqgY8rNyDKZ8UAT-KaIeGbdvrjba4AHE0bxcgdUdNnXT3A5m0DNzcKqvGcJ95mGNp9lLorAhNgm03G74Q_uW4-8aZHaN4x69xj8nr-BlE1AdMKxyToLIf6ga-fJ59eD2oeSY8lWjPnN9YzQT2Jzvzf3qAe0natgdKtvnudKZbLIjTlRA0WL3EaHRWezZIgd0qBHbSrsDda2NF0YGdmd5EtN-BK0IDN11qb7LXskTlpZrwYfJ-JxvlMO80vuq9"/>
+</div>
+<div>
+<p class="font-title-md text-body-lg">Anita Desai</p>
+<p class="font-body-sm text-on-surface-variant">Invitation sent</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/10 text-secondary font-label-caps text-[10px] font-bold">PENDING</span>
+<p class="font-mono-data text-on-surface-variant font-bold mt-1">1 Month Free</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Terms Footer -->
+<p class="text-center font-body-sm text-on-surface-variant px-container-padding py-gutter">
+            Subject to <a class="text-primary underline font-medium" href="#">Terms &amp; Conditions</a>. Free month rewards are applied within 48 hours of successful installation.
+        </p>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-surface/90 backdrop-blur-xl z-50 border-t border-outline-variant/30">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-caps text-[10px]">Usage</span>
+</a>
+<div class="flex flex-col items-center justify-center p-2 relative">
+<div class="nav-active-indicator"></div>
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">featured_seasonal_and_gifts</span>
+<span class="font-label-caps text-[10px] text-primary font-bold mt-1">Refer</span>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-[10px]">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</a>
+</nav>
+</body></html>

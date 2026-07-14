@@ -1,0 +1,432 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kisan Net - Usage Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#10b981",
+                    "secondary-container": "#34d399",
+                    "on-primary-container": "#064e3b",
+                    "on-surface-variant": "#3c494c",
+                    "surface-container-low": "#f2f4f6",
+                    "outline": "#6c797c",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed-dim": "#6ee7b7",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#064e3b",
+                    "on-primary-fixed-variant": "#065f46",
+                    "outline-variant": "#bbc9cc",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#065f46",
+                    "tertiary-fixed-dim": "#a7f3d0",
+                    "on-tertiary-fixed": "#064e3b",
+                    "primary-fixed": "#d1fae5",
+                    "primary": "#10b981",
+                    "secondary": "#059669",
+                    "surface-tint": "#10b981",
+                    "on-background": "#191c1e",
+                    "primary-fixed-dim": "#34d399",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "inverse-primary": "#34d399",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#065f46",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#064e3b",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed": "#064e3b",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "on-surface": "#191c1e",
+                    "surface-container-high": "#e6e8ea",
+                    "secondary-fixed": "#d1fae5",
+                    "tertiary-fixed": "#d1fae5",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#059669",
+                    "surface-dim": "#d8dadc",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#6ee7b7",
+                    "on-secondary-container": "#064e3b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-gap": "20px",
+                    "container-padding": "24px",
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "section-margin": "32px"
+            },
+            "fontFamily": {
+                    "title-md": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "mono-data": ["Geist"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.08);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.6s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface/70 dark:bg-surface-dim/70 backdrop-blur-xl border-b border-white/20 shadow-[0_10px_40px_rgba(16,185,129,0.04)] fixed top-0 sticky z-50 flex justify-between items-center px-container-padding py-unit w-full max-w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1uyzfDS46O6dvZwdDbWD2aX-CcvdI7fMK656jBF_1lqo5E7yXvwOvox8nLzPZAJGjtr8QNY54OHNzWkPeoQer5ZxIPjp6aTE6NOd7V-z3O9i8rQ5ZKgoh0fxIITmGxpk7FPdNZcfks6jsaTEB6u9F6cGmes8gSVrNRaR3jN_tlL_vtQ2ou5FHh_CS3CL72cXYjp_S6WD0_Ux8A_CCU4M__6SPP5vS36YEK1Q4m9E7vablLtXyDqM5NoxDr3fy6-p8bt99QO-EOF1R">
+</div>
+<h1 class="font-display-lg text-title-md font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Kisan Net</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="max-w-4xl mx-auto px-container-padding pt-gutter">
+<!-- Welcome Header -->
+<section class="mb-section-margin">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">Usage Analytics</h2>
+<p class="text-on-surface-variant font-body-sm">Your connection performance and data consumption metrics.</p>
+</section>
+<!-- Bento Grid: Top Layer -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap mb-card-gap">
+<!-- Today's Summary Card -->
+<div class="md:col-span-2 glass-card rounded-[32px] p-6 flex flex-col justify-between overflow-hidden relative shadow-xl shadow-primary/5">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Session Activity</span>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">Today's Consumption</h3>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-caps text-[10px] text-primary">LIVE</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-12 items-end">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[20px]">download</span>
+<span class="font-body-sm text-outline">Download</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg text-[40px] leading-none text-on-surface font-bold">12.4</span>
+<span class="font-title-md text-on-surface-variant">GB</span>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">upload</span>
+<span class="font-body-sm text-outline">Upload</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg text-[40px] leading-none text-on-surface font-bold">2.8</span>
+<span class="font-title-md text-on-surface-variant">GB</span>
+</div>
+</div>
+<div class="flex-1 min-w-[120px]">
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary-container rounded-full" style="width: 78%;"></div>
+</div>
+<div class="flex justify-between mt-2 font-mono-data text-label-caps text-outline">
+<span class="">Peak speed today</span>
+<span class="text-primary font-bold">482 Mbps</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Goal Progress Ring -->
+<div class="glass-card rounded-[32px] p-6 flex flex-col items-center justify-center shadow-xl shadow-primary/5">
+<span class="font-label-caps text-label-caps text-outline mb-4">MONTHLY LIMIT</span>
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full" viewBox="0 0 100 100">
+<circle class="text-surface-container-high" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary progress-ring-circle" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset="65.97" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-title-md text-title-md text-on-surface leading-none">75%</span>
+<span class="font-label-caps text-[10px] text-outline mt-1">USED</span>
+</div>
+</div>
+<div class="text-center">
+<p class="font-mono-data text-body-sm text-on-surface">375 GB / 500 GB</p>
+<p class="font-label-caps text-[10px] text-primary mt-1">12 DAYS REMAINING</p>
+</div>
+</div>
+</div>
+<!-- Weekly Activity: Area Chart -->
+<div class="glass-card rounded-[32px] p-8 mb-card-gap shadow-xl shadow-primary/5">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Weekly Trends</h3>
+<p class="text-on-surface-variant font-body-sm">Data usage across the last 7 days</p>
+</div>
+<div class="flex bg-surface-container p-1 rounded-xl">
+<button class="px-4 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm font-label-caps text-[11px] text-primary">USAGE</button>
+<button class="px-4 py-1.5 rounded-lg font-label-caps text-[11px] text-outline hover:text-on-surface transition-colors">SPEED</button>
+</div>
+</div>
+<div class="relative h-64 w-full flex items-end justify-between gap-2">
+<svg class="absolute bottom-0 left-0 w-full h-48 overflow-visible" preserveAspectRatio="none" viewBox="0 0 700 200">
+<defs>
+<linearGradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#10b981" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,200 L0,150 C50,140 100,180 150,120 C200,60 250,90 300,40 C350,10 400,110 450,130 C500,150 550,80 600,100 C650,120 700,90 700,90 L700,200 Z" fill="url(#areaGradient)"></path>
+<path d="M0,150 C50,140 100,180 150,120 C200,60 250,90 300,40 C350,10 400,110 450,130 C500,150 550,80 600,100 C650,120 700,90 700,90" fill="none" stroke="#10b981" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="300" cy="40" fill="#10b981" r="5"></circle>
+<circle cx="300" cy="40" fill="#10b981" fill-opacity="0.2" r="10"></circle>
+</svg>
+<div class="w-full flex justify-between pt-4 border-t border-surface-variant font-label-caps text-outline text-[10px] mt-auto translate-y-6">
+<span class="">MON</span><span class="">TUE</span><span class="">WED</span><span class="">THU</span><span class="">FRI</span><span class="">SAT</span><span class="">SUN</span>
+</div>
+</div>
+</div>
+<!-- Monthly Breakdown & Peak Hours -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<!-- Monthly Bar Chart -->
+<div class="glass-card rounded-[32px] p-6 shadow-xl shadow-primary/5">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-md text-title-md text-on-surface">Monthly History</h3>
+<span class="material-symbols-outlined text-outline">calendar_today</span>
+</div>
+<div class="flex items-end justify-between h-40 px-2">
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-6 bg-surface-container group-hover:bg-primary/40 transition-colors rounded-t-lg h-24"></div>
+<span class="font-label-caps text-[10px] text-outline">JUN</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-6 bg-surface-container group-hover:bg-primary/40 transition-colors rounded-t-lg h-32"></div>
+<span class="font-label-caps text-[10px] text-outline">JUL</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-6 bg-surface-container group-hover:bg-primary/40 transition-colors rounded-t-lg h-16"></div>
+<span class="font-label-caps text-[10px] text-outline">AUG</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-6 bg-gradient-to-t from-secondary to-primary rounded-t-lg h-36"></div>
+<span class="font-label-caps text-[10px] text-primary font-bold">SEP</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-6 bg-surface-container-low rounded-t-lg h-4 opacity-30"></div>
+<span class="font-label-caps text-[10px] text-outline-variant">OCT</span>
+</div>
+</div>
+</div>
+<!-- Peak Hours Breakdown -->
+<div class="glass-card rounded-[32px] p-6 shadow-xl shadow-primary/5">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-md text-title-md text-on-surface">Peak Activity</h3>
+<span class="material-symbols-outlined text-outline">schedule</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined text-secondary">nightlight</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="font-body-sm text-on-surface font-medium">Late Night (00-06)</span>
+<span class="font-mono-data text-body-sm text-outline">42%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 42%;"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="p-2 bg-secondary-container/10 rounded-xl">
+<span class="material-symbols-outlined text-primary">wb_sunny</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="font-body-sm text-on-surface font-medium">Work Hours (09-17)</span>
+<span class="font-mono-data text-body-sm text-outline">28%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 28%;"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="p-2 bg-primary-container/10 rounded-xl">
+<span class="material-symbols-outlined text-secondary">movie</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="font-body-sm text-on-surface font-medium">Prime Time (19-23)</span>
+<span class="font-mono-data text-body-sm text-outline">30%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 30%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Consumers Table -->
+<section class="mt-card-gap pb-12">
+<h4 class="font-title-md text-on-surface mb-4">Leading Applications</h4>
+<div class="glass-card rounded-[32px] overflow-hidden shadow-xl shadow-primary/5">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-variant">
+<th class="p-5 font-label-caps text-outline text-[11px]">APPLICATION</th>
+<th class="p-5 font-label-caps text-outline text-[11px]">DATA USED</th>
+<th class="p-5 font-label-caps text-outline text-[11px]">TREND</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/50">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[18px]">play_circle</span>
+</div>
+<span class="font-body-sm text-on-surface font-semibold">Video Streaming</span>
+</div>
+</td>
+<td class="p-5 font-mono-data text-body-sm text-on-surface">64.2 GB</td>
+<td class="p-5">
+<div class="flex items-center text-error gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-caps text-[10px]">+12%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[18px]">cloud_sync</span>
+</div>
+<span class="font-body-sm text-on-surface font-semibold">Cloud Backups</span>
+</div>
+</td>
+<td class="p-5 font-mono-data text-body-sm text-on-surface">24.8 GB</td>
+<td class="p-5">
+<div class="flex items-center text-primary gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+<span class="font-label-caps text-[10px]">-4%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[18px]">sports_esports</span>
+</div>
+<span class="font-body-sm text-on-surface font-semibold">Gaming &amp; Updates</span>
+</div>
+</td>
+<td class="p-5 font-mono-data text-body-sm text-on-surface">18.5 GB</td>
+<td class="p-5">
+<div class="flex items-center text-outline gap-1">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+<span class="font-label-caps text-[10px]">0%</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="bg-surface/85 backdrop-blur-xl border-t border-white/20 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 z-50 rounded-t-[32px]">
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Usage</span>
+</a>
+<div class="flex-1 flex justify-center -translate-y-4">
+<a class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex flex-col items-center justify-center shadow-[0_8px_20px_rgba(16,185,129,0.3)] active:scale-90 transition-transform duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">router</span>
+<span class="font-label-caps text-[9px] uppercase -mt-0.5">Router</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+
+
+
+</body></html>

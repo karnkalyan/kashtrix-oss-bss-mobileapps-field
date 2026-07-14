@@ -1,0 +1,293 @@
+<!DOCTYPE html><html class="light" lang="en"><head></head><body class="bg-surface text-on-surface font-body-lg min-h-screen pb-32">```html
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kisan Net - Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .speed-arc {
+            stroke-dasharray: 251.32;
+            stroke-dashoffset: 60;
+            transition: stroke-dashoffset 2s ease-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .nav-shadow {
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .active-indicator-shadow {
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#10b981",
+                    "secondary-container": "#059669",
+                    "on-primary-container": "#064e3b",
+                    "on-surface-variant": "#3c494c",
+                    "surface-container-low": "#f3f4f5",
+                    "outline": "#6c797c",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed-dim": "#a7f3d0",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#273492",
+                    "on-primary-fixed-variant": "#064e3b",
+                    "outline-variant": "#bbc9cc",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#303c9a",
+                    "tertiary-fixed-dim": "#bcc2ff",
+                    "on-tertiary-fixed": "#000c62",
+                    "primary-fixed": "#d1fae5",
+                    "primary": "#10b981",
+                    "secondary": "#059669",
+                    "surface-tint": "#10b981",
+                    "on-background": "#191c1e",
+                    "primary-fixed-dim": "#6ee7b7",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "inverse-primary": "#6ee7b7",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed-variant": "#064e3b",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#002117",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed": "#002117",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#f8f9fa",
+                    "inverse-surface": "#2d3133",
+                    "on-surface": "#191c1e",
+                    "surface-container-high": "#e6e8ea",
+                    "secondary-fixed": "#d1fae5",
+                    "tertiary-fixed": "#dfe0ff",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#4955b3",
+                    "surface-dim": "#d9dadb",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#99a4ff",
+                    "on-secondary-container": "#064e3b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-gap": "20px",
+                    "container-padding": "24px",
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "section-margin": "32px"
+            },
+            "fontFamily": {
+                    "title-md": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "mono-data": ["Geist"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            },
+            "boxShadow": {
+                "soft": "0 8px 30px rgba(16, 185, 129, 0.08)"
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<!-- Header Area -->
+<header class="bg-transparent pt-6 pb-4 px-container-padding sticky top-0 z-50">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADpXX0CCCNWfowWUEgW2Pb7H5Wqh7GqYG3me60aHmdtrT7WtITFmKbVmjFp49OH-QLrRhjn_RZxWtaw1UMQkTR-Km4f7iybMQZPl8Pkj-7kioCx4jwErGn0BnouKeA2SDFO7d5Av42eKZA3-DLc2mFDZShIdNF_JwvVg4BGK63WpJzWWz-eW1kWyhPh6qkdLLbNl33yONLa4sIc8Ya7fEshHMaHo9OYvbPCZxtWUMZJ93eZcJaUHOtifgM_pPMxIbJ9iQnXhlpyVpv">
+</div>
+<div>
+<p class="text-primary font-body-sm leading-tight font-medium">Hello 👋,</p>
+<h1 class="text-primary font-title-md !text-[18px]">Vickey</h1>
+</div>
+</div>
+<button class="relative p-2 text-primary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<main class="px-container-padding space-y-6 relative z-10">
+<!-- Main Plan Card -->
+<div class="bg-gradient-to-br from-primary-container to-secondary-container rounded-[24px] p-6 shadow-xl relative overflow-hidden text-white">
+<div class="relative z-10 flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-white/70 text-[12px] font-label-caps">(Wi-Fi 6)</p>
+<h3 class="font-body-sm text-white/90">My Internet Plan</h3>
+</div>
+<div class="text-right">
+<p class="text-[12px] text-white/80">WorldLink Mass 6G</p>
+<p class="text-[10px] text-white/60">400Mbps/2M Internet Only</p>
+</div>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-[36px] font-bold leading-none">12</span>
+<span class="text-title-md">Days left</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-white h-full w-[85%]"></div>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -bottom-10 -right-10 text-[180px] opacity-10 text-white" data-icon="wifi">wifi</span>
+</div>
+<!-- Secondary Action Buttons -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3.5 bg-primary/5 border border-primary/10 rounded-xl text-primary font-semibold text-[14px]">
+<span class="material-symbols-outlined text-[20px]" data-icon="campaign">campaign</span>
+            Refer a friend
+        </button>
+<button class="flex items-center justify-center gap-2 py-3.5 bg-primary/5 border border-primary/10 rounded-xl text-primary font-semibold text-[14px]">
+<span class="material-symbols-outlined text-[20px]" data-icon="phone_iphone">phone_iphone</span>
+            Wi-Fi Compatibility
+        </button>
+</div>
+<!-- Live Performance Section -->
+<section class="bg-surface-container-lowest rounded-[24px] p-6 shadow-soft">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-md text-[18px] text-primary">Live Performance</h3>
+<span class="material-symbols-outlined text-outline" data-icon="info">info</span>
+</div>
+<div class="flex flex-col items-center justify-center py-4">
+<div class="relative w-44 h-44 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="88" cy="88" fill="transparent" r="76" stroke="currentColor" stroke-width="12"></circle>
+<circle class="speed-arc" cx="88" cy="88" fill="transparent" r="76" stroke="url(#speedGradient)" stroke-linecap="round" stroke-width="12" style="stroke-dashoffset: 73;"></circle>
+<defs>
+<linearGradient id="speedGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#10b981;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#059669;stop-opacity:1"></stop>
+</linearGradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-[40px] text-on-surface leading-none">284</span>
+<span class="font-label-caps text-[12px] text-on-surface-variant uppercase font-bold tracking-widest mt-1">Mbps</span>
+</div>
+</div>
+<div class="grid grid-cols-3 w-full mt-8 pt-6 border-t border-surface-container">
+<div class="text-center">
+<p class="text-on-surface-variant text-[11px] font-bold uppercase tracking-wider mb-1">Ping</p>
+<p class="font-mono-data text-on-surface text-[15px]">12ms</p>
+</div>
+<div class="text-center border-x border-surface-container">
+<p class="text-on-surface-variant text-[11px] font-bold uppercase tracking-wider mb-1">Jitter</p>
+<p class="font-mono-data text-on-surface text-[15px]">2ms</p>
+</div>
+<div class="text-center">
+<p class="text-on-surface-variant text-[11px] font-bold uppercase tracking-wider mb-1">Loss</p>
+<p class="font-mono-data text-on-surface text-[15px]">0%</p>
+</div>
+</div>
+</div>
+</section><section class="mt-8"><h3 class="font-title-md text-[18px] text-on-surface mb-4">Services</h3><div class="grid grid-cols-4 gap-3"><button class="flex flex-col items-center gap-2 group"><div class="w-full aspect-square flex items-center justify-center bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container-high transition-transform group-active:scale-95"><span class="material-symbols-outlined text-primary text-[28px]">payments</span></div><span class="text-[11px] text-on-surface-variant font-medium text-center leading-tight">Pay Bill</span></button><button class="flex flex-col items-center gap-2 group"><div class="w-full aspect-square flex items-center justify-center bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container-high transition-transform group-active:scale-95"><span class="material-symbols-outlined text-primary text-[28px]">router</span></div><span class="text-[11px] text-on-surface-variant font-medium text-center leading-tight">Routers</span></button><button class="flex flex-col items-center gap-2 group"><div class="w-full aspect-square flex items-center justify-center bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container-high transition-transform group-active:scale-95"><span class="material-symbols-outlined text-primary text-[28px]">wifi</span></div><span class="text-[11px] text-on-surface-variant font-medium text-center leading-tight">WiFi</span></button><button class="flex flex-col items-center gap-2 group"><div class="w-full aspect-square flex items-center justify-center bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container-high transition-transform group-active:scale-95"><span class="material-symbols-outlined text-primary text-[28px]">support_agent</span></div><span class="text-[11px] text-on-surface-variant font-medium text-center leading-tight">Support</span></button><button class="flex flex-col items-center gap-2 group"><div class="w-full aspect-square flex items-center justify-center bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container-high transition-transform group-active:scale-95"><span class="material-symbols-outlined text-primary text-[28px]">bar_chart</span></div><span class="text-[11px] text-on-surface-variant font-medium text-center leading-tight">Usage</span></button><button class="flex flex-col items-center gap-2 group"><div class="w-full aspect-square flex items-center justify-center bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container-high transition-transform group-active:scale-95"><span class="material-symbols-outlined text-primary text-[28px]">speed</span></div><span class="text-[11px] text-on-surface-variant font-medium text-center leading-tight">Speedtest</span></button><button class="flex flex-col items-center gap-2 group"><div class="w-full aspect-square flex items-center justify-center bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container-high transition-transform group-active:scale-95"><span class="material-symbols-outlined text-primary text-[28px]">wifi_settings</span></div><span class="text-[11px] text-on-surface-variant font-medium text-center leading-tight">Settings</span></button><button class="flex flex-col items-center gap-2 group"><div class="w-full aspect-square flex items-center justify-center bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container-high transition-transform group-active:scale-95"><span class="material-symbols-outlined text-primary text-[28px]">chat</span></div><span class="text-[11px] text-on-surface-variant font-medium text-center leading-tight">Chat</span></button></div></section>
+<!-- Quick Menu Grid -->
+
+<!-- Recent Alerts -->
+<section class="pb-10">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-title-md text-[18px] text-on-surface">Recent Alerts</h3>
+<button class="text-primary font-semibold text-[13px]">View All</button>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-low p-4 rounded-2xl flex items-center gap-4">
+<div class="bg-primary/10 p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-on-surface text-[14px]">Payment Successful</p>
+<p class="text-[12px] text-on-surface-variant">Your bill for Oct 2024 has been paid.</p>
+</div>
+<span class="text-[10px] text-outline font-medium uppercase">2h ago</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="bg-surface/85 backdrop-blur-xl border-t border-white/20 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 z-50 rounded-t-[32px]">
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Usage</span>
+</a>
+<div class="flex-1 flex justify-center -translate-y-4">
+<a class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex flex-col items-center justify-center shadow-[0_8px_20px_rgba(16,185,129,0.3)] active:scale-90 transition-transform duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">router</span>
+<span class="font-label-caps text-[9px] uppercase -mt-0.5">Router</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Profile</span>
+</a>
+</nav>
+<script>
+    // Speedometer Micro-interaction
+    document.addEventListener('DOMContentLoaded', () => {
+        const arc = document.querySelector('.speed-arc');
+        if(arc) {
+            setInterval(() => {
+                const randomOffset = 40 + Math.floor(Math.random() * 60);
+                arc.style.strokeDashoffset = randomOffset;
+            }, 3000);
+        }
+    });
+</script>
+```
+
+
+
+</body></html>

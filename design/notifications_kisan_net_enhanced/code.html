@@ -1,0 +1,293 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kisan Net | Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#10B981",
+                    "secondary-container": "#34D399",
+                    "on-primary-container": "#064E3B",
+                    "on-surface-variant": "#3c494c",
+                    "surface-container-low": "#f2f4f6",
+                    "outline": "#6c797c",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed-dim": "#6EE7B7",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#273492",
+                    "on-primary-fixed-variant": "#065F46",
+                    "outline-variant": "#bbc9cc",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#303c9a",
+                    "tertiary-fixed-dim": "#bcc2ff",
+                    "on-tertiary-fixed": "#000c62",
+                    "primary-fixed": "#D1FAE5",
+                    "primary": "#10B981",
+                    "secondary": "#059669",
+                    "surface-tint": "#10B981",
+                    "on-background": "#191c1e",
+                    "primary-fixed-dim": "#34D399",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "inverse-primary": "#34D399",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#064E3B",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#064E3B",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed": "#064E3B",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "on-surface": "#191c1e",
+                    "surface-container-high": "#e6e8ea",
+                    "secondary-fixed": "#D1FAE5",
+                    "tertiary-fixed": "#dfe0ff",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#4955b3",
+                    "surface-dim": "#d8dadc",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#99a4ff",
+                    "on-secondary-container": "#064E3B"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-gap": "20px",
+                    "container-padding": "24px",
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "section-margin": "32px"
+            },
+            "fontFamily": {
+                    "title-md": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "mono-data": ["Geist"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.1), 0 8px 10px -6px rgba(16, 185, 129, 0.1);
+        }
+        
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #10B981 0%, rgba(16, 185, 129, 0) 100%);
+        }
+
+        .notification-item:last-child .timeline-line::before {
+            display: none;
+        }
+
+        .active-pill {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav-shadow {
+            box-shadow: 0 -4px 20px -2px rgba(16, 185, 129, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface/70 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-white/20 shadow-[0_10px_40px_rgba(16,185,129,0.05)]">
+<div class="flex justify-between items-center px-container-padding py-unit w-full max-w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQaJF5siI_vtN4udVm8_Gm0_anXVP2EaoY3twbGQU8d_2rW-1zpYCqRJiu--wn1JSWwq08SAtC1yfk2gX5lDvbGZWf_nLoJO8gZ3kzpYvbs-M29MhMYdqS1oe-ql0Ha7kzrRumS5gl2REL4MCKOEK6SkIeufyy2ZhZXkSbWBvyZUbEys1kNAW5ZEOotOZtw67BpblwJjG6XJvrEriKH7JXgHhDTqQSRvuJEsUYNWVzU0-bH-lpMh6EZhA9XBGc6j1pS5plQR50Mda5">
+</div>
+<h1 class="font-display-lg text-title-md font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Kisan Net</h1>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[28px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-5 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-container-padding pt-section-margin">
+<!-- Header Section -->
+<div class="mb-gutter">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Notifications</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Stay updated with your network activities</p>
+</div>
+<!-- Filter Chips (Horizontal Scroll) -->
+<div class="flex gap-2 overflow-x-auto pb-4 no-scrollbar -mx-2 px-2">
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full font-label-caps text-label-caps whitespace-nowrap shadow-md shadow-primary/20">All</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-1.5 rounded-full font-label-caps text-label-caps whitespace-nowrap hover:bg-surface-variant transition-colors">Alerts</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-1.5 rounded-full font-label-caps text-label-caps whitespace-nowrap hover:bg-surface-variant transition-colors">Billing</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-1.5 rounded-full font-label-caps text-label-caps whitespace-nowrap hover:bg-surface-variant transition-colors">Offers</button>
+</div>
+<!-- Timeline List -->
+<div class="mt-4 space-y-0">
+<!-- Outage Alert (High Priority) -->
+<div class="notification-item relative pl-12 pb-8 timeline-line">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-error-container flex items-center justify-center z-10 shadow-sm">
+<span class="material-symbols-outlined text-error" data-icon="report">report</span>
+</div>
+<div class="glass-card rounded-2xl p-5 border-l-4 border-l-error">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-error bg-error/10 px-2 py-0.5 rounded uppercase tracking-wider">Outage Alert</span>
+<span class="font-mono-data text-mono-data text-outline">2m ago</span>
+</div>
+<h3 class="font-title-md text-body-lg font-bold text-on-surface mb-1">Service Interruption</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">We've detected a fiber cut affecting your area (Zone 4). Our technicians are on-site for emergency repairs.</p>
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Estimated Resolution: 2 Hours</span>
+</div>
+</div>
+</div>
+<!-- Payment Success -->
+<div class="notification-item relative pl-12 pb-8 timeline-line">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center z-10 shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+</div>
+<div class="glass-card rounded-2xl p-5 border-l-4 border-l-primary/30">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-wider">Billing</span>
+<span class="font-mono-data text-mono-data text-outline">1h ago</span>
+</div>
+<h3 class="font-title-md text-body-lg font-bold text-on-surface mb-1">Payment Successful</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Invoice #KN-9982 for ₹1,499.00 has been processed successfully. Your plan is active until Sep 24.</p>
+<button class="text-primary font-label-caps text-label-caps flex items-center gap-1 hover:underline">
+                        Download Receipt <span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<!-- New Offer (Unread) -->
+<div class="notification-item relative pl-12 pb-8 timeline-line">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center z-10 shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="local_offer">local_offer</span>
+</div>
+<div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-2 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-secondary bg-secondary/10 px-2 py-0.5 rounded uppercase tracking-wider">New Offer</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-mono-data text-mono-data text-outline">3h ago</span>
+</div>
+</div>
+<h3 class="font-title-md text-body-lg font-bold text-on-surface mb-1">Upgrade to GigaFlow</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">Double your speed for just ₹200 more. Experience seamless 4K streaming and low-latency gaming.</p>
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between">
+<div>
+<p class="font-label-caps text-[10px] text-outline uppercase">Current Speed</p>
+<p class="font-title-md text-body-sm font-bold">100 Mbps</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="trending_flat">trending_flat</span>
+<div class="text-right">
+<p class="font-label-caps text-[10px] text-primary uppercase">New Speed</p>
+<p class="font-title-md text-body-sm font-bold text-primary">300 Mbps</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Maintenance Notice -->
+<div class="notification-item relative pl-12 pb-8 timeline-line">
+<div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center z-10 shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="engineering">engineering</span>
+</div>
+<div class="glass-card rounded-2xl p-5 opacity-70">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-outline bg-surface-container-highest px-2 py-0.5 rounded uppercase tracking-wider">Maintenance</span>
+<span class="font-mono-data text-mono-data text-outline">Yesterday</span>
+</div>
+<h3 class="font-title-md text-body-lg font-bold text-on-surface mb-1">Scheduled Server Upgrade</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maintenance completed successfully on Aug 24 at 02:00 AM. Thank you for your patience.</p>
+</div>
+</div>
+<!-- End of list marker -->
+<div class="flex flex-col items-center justify-center py-8 opacity-40">
+<span class="material-symbols-outlined text-[32px] text-outline" data-icon="inventory_2">inventory_2</span>
+<p class="font-label-caps text-label-caps mt-2">End of Notifications</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="bg-surface/85 backdrop-blur-xl border-t border-white/20 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 z-50 rounded-t-[32px]"><a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Usage</span>
+</a>
+<div class="flex-1 flex justify-center -translate-y-4">
+<a class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex flex-col items-center justify-center shadow-[0_8px_20px_rgba(16,185,129,0.3)] active:scale-90 transition-transform duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">router</span>
+<span class="font-label-caps text-[9px] uppercase -mt-0.5">Router</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Profile</span>
+</a></nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.notification-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const badge = this.querySelector('.bg-primary');
+                if (badge && !badge.classList.contains('bg-error')) {
+                    badge.classList.add('scale-0', 'opacity-0');
+                    setTimeout(() => badge.style.display = 'none', 300);
+                }
+                const sideIndicator = this.querySelector('.absolute.top-0.right-0');
+                if (sideIndicator) {
+                    sideIndicator.style.opacity = '0.2';
+                }
+            });
+        });
+    </script>
+
+
+</body></html>

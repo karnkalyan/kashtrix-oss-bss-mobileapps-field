@@ -1,0 +1,299 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kisan Net - Profile &amp; Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#10B981", // Emerald Green
+                    "primary-container": "#10B981",
+                    "secondary-container": "#34D399",
+                    "on-primary-container": "#064E3B",
+                    "on-surface-variant": "#4B5563",
+                    "surface-container-low": "#F9FAFB",
+                    "outline": "#9CA3AF",
+                    "surface": "#F7F9FB",
+                    "secondary-fixed-dim": "#6EE7B7",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#064E3B",
+                    "on-primary-fixed-variant": "#064E3B",
+                    "outline-variant": "#E5E7EB",
+                    "error-container": "#FEE2E2",
+                    "surface-variant": "#F3F4F6",
+                    "on-tertiary-fixed-variant": "#065F46",
+                    "tertiary-fixed-dim": "#A7F3D0",
+                    "on-tertiary-fixed": "#064E3B",
+                    "primary-fixed": "#D1FAE5",
+                    "secondary": "#059669",
+                    "surface-tint": "#10B981",
+                    "on-background": "#111827",
+                    "primary-fixed-dim": "#6EE7B7",
+                    "surface-container-highest": "#E5E7EB",
+                    "surface-container": "#F3F4F6",
+                    "inverse-primary": "#6EE7B7",
+                    "surface-bright": "#F9FAFB",
+                    "on-secondary-fixed-variant": "#065F46",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#064E3B",
+                    "inverse-on-surface": "#F9FAFB",
+                    "on-secondary-fixed": "#064E3B",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#F7F9FB",
+                    "inverse-surface": "#1F2937",
+                    "on-surface": "#111827",
+                    "surface-container-high": "#F3F4F6",
+                    "secondary-fixed": "#D1FAE5",
+                    "tertiary-fixed": "#D1FAE5",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#059669",
+                    "surface-dim": "#E5E7EB",
+                    "error": "#EF4444",
+                    "on-error-container": "#7F1D1D",
+                    "tertiary-container": "#6EE7B7",
+                    "on-secondary-container": "#064E3B"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-gap": "20px",
+                    "container-padding": "24px",
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "section-margin": "32px"
+            },
+            "fontFamily": {
+                    "title-md": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "mono-data": ["Geist"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            },
+            "boxShadow": {
+                "soft": "0 10px 25px -5px rgba(16, 185, 129, 0.05), 0 8px 10px -6px rgba(16, 185, 129, 0.05)",
+                "nav": "0 -4px 20px -2px rgba(0, 0, 0, 0.04)"
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .ios-toggle:checked + .ios-toggle-label {
+            background-color: #10B981;
+        }
+        .ios-toggle:checked + .ios-toggle-label::after {
+            transform: translateX(1.25rem);
+        }
+        body {
+            overscroll-behavior-y: none;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface/70 backdrop-blur-xl border-b border-white/20 shadow-[0_10px_40px_rgba(16,185,129,0.04)] fixed top-0 w-full z-50 flex justify-between items-center px-container-padding py-unit h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container p-0.5">
+<img class="w-full h-full object-cover rounded-full" data-alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkuisUkGETMm5ychEr8KjnCeyYcTqGddkV3_J16gxHtT7EtqiWpaZ-sT7Adm7UV6W_atsBlznZU2HnoIWxZ-p_q9NcQcezfI9TkBELVysZjKQeBhL92mPXrcGpmPXNw_WldkNzxNEneobeuq5p6SwQLmcrvbgAy7PbeOJ9JVV7oBRb8bW-19H3cKR605zYLgWowqGDF_wqQzIjjUrHCdvYCkN71i_VLPrHuXkvxl8EYEWqTOfaH9yi99bl7aTW_8VtLwL69DsdsSa_">
+</div>
+<span class="font-display-lg text-title-md font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Kisan Net</span>
+</div>
+<button class="material-symbols-outlined text-primary text-2xl hover:opacity-80 transition-opacity">notifications</button>
+</header>
+<main class="pt-24 px-container-padding space-y-section-margin">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center text-center space-y-4">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full shadow-soft overflow-hidden border-4 border-white">
+<img class="w-full h-full object-cover" data-alt="Profile Picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzAj90fyWtr5LyrAh_4jHc8A4AoIkQWGVS4vpmC8nNnG4gPtYsNf9lz0qWj87oVsgLnNzJ4B9i2ND3OVP1TzGvdM1AwvWbVk6sCzPzurKGelUre--GloJr8N1PAqVnjzED0cI7rNFy29GzjxdYgZVQ3uYOhsSIz4U7l3Yh055EfpdW9kRL3ViFDrAdFXew6XYUT-WWC9_qKp3X1Z9tl2Yri93Tx6SHuMKKpE1dK9F3XLDd7HpYaGNkABGRGsIFrSFpjM34bKO9_ExW">
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full border-2 border-white shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</div>
+</div>
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Ramesh Kumar</h1>
+<p class="text-on-surface-variant font-body-sm mt-1">Village 42, Sector 12, Haryana, 121001</p>
+<div class="flex items-center justify-center gap-2 mt-2 text-primary font-mono-data">
+<span class="material-symbols-outlined text-sm">call</span>
+<span class="">+91 98765-43210</span>
+</div>
+</div>
+</section>
+<!-- Account Details Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white rounded-3xl p-6 shadow-soft border border-white/50 space-y-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">PACKAGE TYPE</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">speed</span>
+<p class="font-title-md text-on-surface">Fiber Ultra 100</p>
+</div>
+<p class="text-body-sm text-on-surface-variant">100 Mbps Unlimited Data</p>
+</div>
+<div class="bg-white rounded-3xl p-6 shadow-soft border border-white/50 space-y-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">PPPoE USERNAME</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person_pin</span>
+<p class="font-title-md text-on-surface">ramesh_kn_78</p>
+</div>
+</div>
+<div class="bg-white rounded-3xl p-6 shadow-soft border border-white/50 space-y-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CUSTOMER ID</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">fingerprint</span>
+<p class="font-title-md text-on-surface">#KN-889021</p>
+</div>
+</div>
+</section>
+<!-- iOS Style Settings List -->
+<section class="space-y-4">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant px-2">PREFERENCES &amp; SETTINGS</h2>
+<div class="bg-white rounded-[32px] overflow-hidden shadow-soft border border-white/50">
+<!-- Dark Mode -->
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-low transition-colors cursor-pointer border-b border-surface-variant/30">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-on-surface/5 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">dark_mode</span>
+</div>
+<span class="font-body-lg font-medium">Dark Mode</span>
+</div>
+<div class="relative inline-block w-10 h-6 align-middle select-none transition duration-200 ease-in">
+<input class="ios-toggle absolute block w-0 h-0 opacity-0" id="darkToggle" name="toggle" onclick="document.documentElement.classList.toggle('dark')" type="checkbox">
+<label class="ios-toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:w-5 after:h-5 after:rounded-full after:shadow-md after:transition-transform" for="darkToggle"></label>
+</div>
+</div>
+<!-- Language -->
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-low transition-colors cursor-pointer border-b border-surface-variant/30">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">translate</span>
+</div>
+<span class="font-body-lg font-medium">Language</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="">English (IN)</span>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</div>
+<!-- Notifications -->
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-low transition-colors cursor-pointer border-b border-surface-variant/30">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<span class="font-body-lg font-medium">Notifications</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="">All Active</span>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</div>
+<!-- Payment Methods -->
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-low transition-colors cursor-pointer border-b border-surface-variant/30">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<span class="font-body-lg font-medium">Payment Methods</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+</div>
+<!-- Privacy & Security -->
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">security</span>
+</div>
+<span class="font-body-lg font-medium">Privacy &amp; Security</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Logout Action -->
+<div class="pt-4 pb-12">
+<button class="w-full bg-white shadow-soft py-4 rounded-2xl flex items-center justify-center gap-3 text-error font-title-md active:scale-95 transition-transform duration-200 border border-white/50">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </button>
+<p class="text-center text-on-surface-variant font-label-caps mt-8 opacity-50">Kisan Net App v4.2.1-stable</p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="bg-surface/85 backdrop-blur-xl border-t border-white/20 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 z-50 rounded-t-[32px]">
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Usage</span>
+</a>
+<div class="flex-1 flex justify-center -translate-y-4">
+<a class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex flex-col items-center justify-center shadow-[0_8px_20px_rgba(16,185,129,0.3)] active:scale-90 transition-transform duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">router</span>
+<span class="font-label-caps text-[9px] uppercase -mt-0.5">Router</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for toggles and buttons
+        document.querySelectorAll('button, .cursor-pointer').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

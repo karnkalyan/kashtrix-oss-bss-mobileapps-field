@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Kisan Net - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        /* Updated with green-tinted shadow */
+        .premium-shadow {
+            box-shadow: 0 20px 50px rgba(16, 185, 129, 0.08);
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#10b981", /* Emerald 500 */
+                      "secondary-container": "#34d399", /* Emerald 400 */
+                      "on-primary-container": "#064e3b", /* Dark Emerald */
+                      "on-surface-variant": "#4b5563",
+                      "surface-container-low": "#f3f4f6",
+                      "outline": "#9ca3af",
+                      "surface": "#f9fafb",
+                      "secondary-fixed-dim": "#6ee7b7",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-container": "#064e3b",
+                      "on-primary-fixed-variant": "#064e3b",
+                      "outline-variant": "#e5e7eb",
+                      "error-container": "#fee2e2",
+                      "surface-variant": "#f3f4f6",
+                      "on-tertiary-fixed-variant": "#064e3b",
+                      "tertiary-fixed-dim": "#a7f3d0",
+                      "on-tertiary-fixed": "#064e3b",
+                      "primary-fixed": "#d1fae5",
+                      "primary": "#059669", /* Emerald 600 */
+                      "secondary": "#10b981",
+                      "surface-tint": "#059669",
+                      "on-background": "#111827",
+                      "primary-fixed-dim": "#6ee7b7",
+                      "surface-container-highest": "#e5e7eb",
+                      "surface-container": "#f3f4f6",
+                      "inverse-primary": "#6ee7b7",
+                      "surface-bright": "#ffffff",
+                      "on-secondary-fixed-variant": "#064e3b",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#064e3b",
+                      "inverse-on-surface": "#f9fafb",
+                      "on-secondary-fixed": "#064e3b",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "background": "#f9fafb",
+                      "inverse-surface": "#1f2937",
+                      "on-surface": "#111827",
+                      "surface-container-high": "#f9fafb",
+                      "secondary-fixed": "#ecfdf5",
+                      "tertiary-fixed": "#d1fae5",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#059669",
+                      "surface-dim": "#f3f4f6",
+                      "error": "#ef4444",
+                      "on-error-container": "#7f1d1d",
+                      "tertiary-container": "#6ee7b7",
+                      "on-secondary-container": "#064e3b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "card-gap": "20px",
+                      "container-padding": "24px",
+                      "unit": "8px",
+                      "gutter": "16px",
+                      "section-margin": "32px"
+              },
+              "fontFamily": {
+                      "title-md": ["Inter"],
+                      "label-caps": ["Geist"],
+                      "mono-data": ["Geist"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-lg text-on-surface min-h-screen flex flex-col items-center justify-center p-container-padding overflow-hidden">
+<!-- Background Illustration - Updated to Green Gradients -->
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-[10%] -right-[10%] w-[60%] h-[50%] bg-gradient-to-br from-primary-container/20 to-secondary-container/10 blur-[120px] rounded-full"></div>
+<div class="absolute -bottom-[5%] -left-[10%] w-[50%] h-[40%] bg-gradient-to-tr from-secondary-container/10 to-primary/5 blur-[100px] rounded-full"></div>
+<!-- Premium Abstract Visual -->
+<div class="absolute top-[10%] left-1/2 -translate-x-1/2 w-full max-w-lg h-64 z-0 opacity-40 animate-float">
+<div class="w-full h-full bg-contain bg-no-repeat bg-center" data-alt="A professional 3D abstract render of high-speed data streams represented as glowing glass ribbons in emerald and spring green. The scene is set against a clean white background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHYLoaEHmWuxTUsgE0oBRj9UyqYdrT2UUZuGd3LywB8WHps3I8bkvXsz_7sjaLzNQadSD4nqjKWSD6ejTaLFGdV6aBC5MT1OT3qVjc_9QOH4rEcRbG8izT-6kRZRD6HLOm0i7nbGq7pElXKkW36gfLsLXDemUqlyOBqE3EZS6ejKxBbfW6dWY13wCmiwfrBsfCDOhXr8EGb5HTXbRCGN4CEZttsnLBTuqjop3nWT4F2wuJ6YRlzD3bd1MKFwCS9AVP0yfBJXpMrZE2'); filter: hue-rotate(100deg) saturate(0.8);"></div>
+</div>
+</div>
+<!-- Login Container -->
+<main class="relative z-10 w-full max-w-[420px] flex flex-col items-center">
+<!-- Logo Section - Updated to Green Gradient -->
+<div class="mb-section-margin text-center">
+<h1 class="font-display-lg text-display-lg font-bold bg-gradient-to-r from-primary to-secondary-container bg-clip-text text-transparent tracking-tight">Kisan Net</h1>
+<p class="font-title-md text-on-surface-variant mt-2 opacity-80">Empowering Connectivity</p>
+</div>
+<!-- Login Form Card - Updated with Emerald/Green theme -->
+<div class="w-full bg-surface-container-lowest rounded-[40px] p-8 premium-shadow glass-card">
+<div class="mb-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Welcome back</h2>
+<p class="font-body-sm text-on-surface-variant mt-1">Please enter your details to sign in.</p>
+</div>
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<!-- Mobile Number Field -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline px-1" for="mobile">Mobile Number</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">smartphone</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-2xl py-4 pl-12 pr-4 font-mono-data text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary-container/30 focus:bg-surface-container-lowest transition-all" id="mobile" placeholder="98765 43210" type="tel"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="font-label-caps text-label-caps text-outline" for="password">Password</label>
+<a class="font-label-caps text-label-caps text-primary hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-2xl py-4 pl-12 pr-12 font-mono-data text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary-container/30 focus:bg-surface-container-lowest transition-all" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-4 flex items-center text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary Login Button - Green Gradient -->
+<button class="w-full bg-gradient-to-r from-primary to-secondary-container text-on-primary font-title-md py-4 rounded-full shadow-lg shadow-primary/20 hover:shadow-xl hover:scale-[1.01] active:scale-95 transition-all duration-200" type="submit">
+                    Login
+                </button>
+<!-- Divider -->
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-caps text-label-caps text-outline">OR</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- OTP Login Button - Green variant -->
+<button class="w-full border-2 border-primary/20 text-primary font-title-md py-4 rounded-full hover:bg-primary/5 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined">message</span>
+                    Continue with OTP
+                </button>
+</form>
+</div>
+<!-- Biometrics Section -->
+<div class="mt-8 flex flex-col items-center gap-4">
+<p class="font-label-caps text-label-caps text-outline">Sign in with Biometrics</p>
+<div class="flex gap-6">
+<button class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white transition-all premium-shadow active:scale-90">
+<span class="material-symbols-outlined text-[32px]">fingerprint</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white transition-all premium-shadow active:scale-90">
+<span class="material-symbols-outlined text-[32px]">face</span>
+</button>
+</div>
+</div>
+<!-- Footer -->
+<p class="mt-section-margin font-body-sm text-on-surface-variant">
+            Don't have an account? <a class="text-primary font-bold hover:underline" href="#">Sign up</a>
+</p>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.classList.add('scale-[1.02]');
+                input.parentElement.parentElement.style.transition = 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.classList.remove('scale-[1.02]');
+            });
+        });
+    </script>
+</body></html>

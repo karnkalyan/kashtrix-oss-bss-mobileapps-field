@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kisan Net - WiFi Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#10B981",
+                        "primary-container": "#D1FAE5",
+                        "on-primary-container": "#064E3B",
+                        "secondary": "#059669",
+                        "secondary-container": "#A7F3D0",
+                        "on-secondary-container": "#064E3B",
+                        "on-surface-variant": "#3c494c",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#6c797c",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#bbc9cc",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3e5",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "background": "#f7f9fb",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "20px",
+                        "container-padding": "24px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "section-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "mono-data": ["Geist"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #f7f9fb; -webkit-tap-highlight-color: transparent; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.06);
+        }
+        .soft-shadow {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+        }
+        .ios-toggle:checked ~ .toggle-bg { background-color: #10B981; }
+        .ios-toggle:checked ~ .toggle-dot { transform: translateX(100%); }
+        .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body-lg text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface/70 backdrop-blur-xl border-b border-white/20 shadow-[0_4px_20px_rgba(0,0,0,0.03)] top-0 sticky z-50 flex justify-between items-center px-container-padding py-unit w-full max-w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWzBR41icw0rczG1IIYHtZaEoq38Otn6FtTNF4hhRT_yfwB_-og6Wfco_Cg8aNOXGdxO9wNKVRkGkL9FUlFPlGDz4cxf9jvZzqyCHWMsJbT9L9kWaBLITW96e3aPtNXZ46DVKWegAMFOvwpZolTQ-y7V9pQu7QjBnyOhLVTEGPk7JrgihOrrrlPlybNA2ZTUgUFhJsNBRGrp7P0u6WJMqROOjdSOtC9EBl8JGZNIzil8dJl20JY37Zyh4ah4w325fI5DNDcc0OKYWB"/>
+</div>
+<h1 class="font-display-lg text-title-md font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Kisan Net</h1>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity p-2 rounded-full bg-surface-container-low">notifications</button>
+</header>
+<main class="px-container-padding pt-section-margin max-w-xl mx-auto space-y-card-gap">
+<!-- Header Section -->
+<div class="space-y-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">WiFi Settings</h2>
+<p class="text-on-surface-variant font-body-sm">Configure your dual-band network and security preferences.</p>
+</div>
+<!-- QR Code Share Card -->
+<div class="glass-card rounded-[32px] p-6 flex items-center gap-6 relative overflow-hidden soft-shadow">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="bg-white p-3 rounded-2xl shadow-sm border border-outline-variant/30 shrink-0">
+<div class="w-24 h-24 bg-surface-container flex items-center justify-center rounded-lg border-2 border-dashed border-primary/20">
+<span class="material-symbols-outlined text-primary text-4xl">qr_code_2</span>
+</div>
+</div>
+<div class="space-y-2">
+<span class="font-label-caps text-label-caps text-primary uppercase">Quick Share</span>
+<h3 class="font-title-md text-title-md">Scan to Connect</h3>
+<p class="text-on-surface-variant text-body-sm leading-tight">Let guests join your network without typing passwords.</p>
+<button class="text-primary font-title-md text-body-sm font-semibold flex items-center gap-1 mt-1 hover:gap-2 transition-all">
+                    Generate QR <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Band Selection Tabs -->
+<div class="bg-surface-container-low p-1.5 rounded-full flex gap-1 soft-shadow">
+<button class="flex-1 py-2.5 rounded-full font-title-md text-body-sm transition-all duration-300 bg-white text-primary shadow-sm" id="tab24" onclick="switchBand('2.4')">
+                2.4 GHz
+            </button>
+<button class="flex-1 py-2.5 rounded-full font-title-md text-body-sm transition-all duration-300 text-on-surface-variant hover:bg-white/50" id="tab5" onclick="switchBand('5')">
+                5 GHz
+            </button>
+</div>
+<!-- Configuration Cards -->
+<div class="space-y-card-gap">
+<!-- Basic Config -->
+<div class="bg-white rounded-[24px] p-6 soft-shadow border border-white/40 space-y-6">
+<!-- SSID -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Network Name (SSID)</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 font-mono-data text-body-lg focus:ring-2 focus:ring-primary/30 focus:bg-white transition-all outline-none" type="text" value="KisanNet_Home_2.4G"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline">wifi</span>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">WiFi Password</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 font-mono-data text-body-lg focus:ring-2 focus:ring-primary/30 focus:bg-white transition-all outline-none" id="wifi-pass" type="password" value="KisanConnect@2024"/>
+<button class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary hover:text-secondary transition-colors" onclick="togglePassword()">visibility</button>
+</div>
+</div>
+<!-- Toggles Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 flex justify-between items-center">
+<div class="space-y-0.5">
+<span class="block font-title-md text-body-sm font-bold">Visibility</span>
+<span class="block text-[11px] text-on-surface-variant font-medium">Broadcast SSID</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only ios-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container rounded-full toggle-bg transition-colors duration-200"></div>
+<div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform duration-200 toggle-dot shadow-sm"></div>
+</label>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 flex justify-between items-center">
+<div class="space-y-0.5">
+<span class="block font-title-md text-body-sm font-bold">Guest</span>
+<span class="block text-[11px] text-on-surface-variant font-medium">Isolated access</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only ios-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container rounded-full toggle-bg transition-colors duration-200"></div>
+<div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform duration-200 toggle-dot shadow-sm"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Advanced Config -->
+<div class="bg-white rounded-[24px] p-6 soft-shadow border border-white/40 space-y-6">
+<h4 class="font-title-md text-body-sm text-primary font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">settings_input_component</span>
+                    Advanced Settings
+                </h4>
+<div class="space-y-4">
+<!-- Security Type -->
+<div class="flex items-center justify-between py-2 border-b border-surface-container">
+<span class="text-on-surface-variant text-body-sm">Security Type</span>
+<select class="bg-transparent font-title-md text-body-sm text-on-surface focus:ring-0 border-none cursor-pointer text-right">
+<option>WPA2-PSK (AES)</option>
+<option>WPA3-SAE</option>
+<option>WPA2/WPA3 Mixed</option>
+<option>Open</option>
+</select>
+</div>
+<!-- Channel -->
+<div class="flex items-center justify-between py-2 border-b border-surface-container">
+<span class="text-on-surface-variant text-body-sm">Channel</span>
+<select class="bg-transparent font-title-md text-body-sm text-on-surface focus:ring-0 border-none cursor-pointer text-right">
+<option>Auto (Recommended)</option>
+<option>Channel 1</option>
+<option>Channel 6</option>
+<option>Channel 11</option>
+</select>
+</div>
+<!-- Bandwidth -->
+<div class="flex items-center justify-between py-2">
+<span class="text-on-surface-variant text-body-sm">Channel Width</span>
+<div class="flex bg-surface-container-low rounded-lg p-1 gap-1">
+<button class="px-3 py-1 rounded-md text-[12px] font-bold transition-all bg-white shadow-sm text-primary">20 MHz</button>
+<button class="px-3 py-1 rounded-md text-[12px] font-bold transition-all text-outline hover:text-on-surface">40 MHz</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-4 flex gap-4 pb-8">
+<button class="flex-1 py-4 bg-surface-container rounded-2xl font-title-md text-body-lg font-bold text-on-surface-variant hover:bg-surface-variant transition-colors">Discard</button>
+<button class="flex-[1.5] py-4 bg-gradient-to-r from-primary to-secondary rounded-2xl font-title-md text-body-lg font-bold text-white shadow-lg shadow-primary/20 active:scale-95 transition-transform duration-200">Apply Changes</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="bg-surface/85 backdrop-blur-xl border-t border-white/20 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 z-50 rounded-t-[32px]">
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Usage</span>
+</a>
+<div class="flex-1 flex justify-center -translate-y-4">
+<a class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex flex-col items-center justify-center shadow-[0_8px_20px_rgba(16,185,129,0.3)] active:scale-90 transition-transform duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">router</span>
+<span class="font-label-caps text-[9px] uppercase -mt-0.5">Router</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        function togglePassword() {
+            const input = document.getElementById('wifi-pass');
+            const btn = event.currentTarget;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'visibility';
+            }
+        }
+
+        function switchBand(band) {
+            const tab24 = document.getElementById('tab24');
+            const tab5 = document.getElementById('tab5');
+            
+            if (band === '2.4') {
+                tab24.className = "flex-1 py-2.5 rounded-full font-title-md text-body-sm transition-all duration-300 bg-white text-primary shadow-sm";
+                tab5.className = "flex-1 py-2.5 rounded-full font-title-md text-body-sm transition-all duration-300 text-on-surface-variant hover:bg-white/50";
+            } else {
+                tab5.className = "flex-1 py-2.5 rounded-full font-title-md text-body-sm transition-all duration-300 bg-white text-primary shadow-sm";
+                tab24.className = "flex-1 py-2.5 rounded-full font-title-md text-body-sm transition-all duration-300 text-on-surface-variant hover:bg-white/50";
+            }
+        }
+    </script>
+</body></html>

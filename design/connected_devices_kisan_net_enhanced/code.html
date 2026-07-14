@@ -1,0 +1,325 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kisan Net | Connected Devices</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#10B981",
+                        "secondary-container": "#34d399",
+                        "on-primary-container": "#064e3b",
+                        "on-surface-variant": "#3c494c",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#6c797c",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#6ee7b7",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#064e3b",
+                        "on-primary-fixed-variant": "#065f46",
+                        "outline-variant": "#bbc9cc",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#065f46",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "on-tertiary-fixed": "#064e3b",
+                        "primary-fixed": "#d1fae5",
+                        "primary": "#10B981",
+                        "secondary": "#059669",
+                        "surface-tint": "#10B981",
+                        "on-background": "#191c1e",
+                        "primary-fixed-dim": "#34d399",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "inverse-primary": "#34d399",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#065f46",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#022c22",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed": "#022c22",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-surface": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed": "#d1fae5",
+                        "tertiary-fixed": "#d1fae5",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#059669",
+                        "surface-dim": "#d8dadc",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#a7f3d0",
+                        "on-secondary-container": "#064e3b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "20px",
+                        "container-padding": "24px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "section-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "mono-data": ["Geist"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.12);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="font-body-lg text-body-lg">
+<!-- Top AppBar -->
+<header class="bg-surface/70 dark:bg-surface-dim/70 backdrop-blur-xl border-b border-white/20 shadow-[0_10px_40px_rgba(16,185,129,0.06)] docked full-width top-0 sticky z-50 flex justify-between items-center px-container-padding py-unit w-full max-w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container shadow-sm border border-white/50">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI-U5yYxMHPXGojWz8zWgo9Mm41904YItHdk7yGVa04Z-eRrZoEosh-FnvPRM2KcTd2EJtfpLw9CRIGEyiFW8Orqskwxhx3RsoU-nKmzrBeUYdjEY4Sw21u2Wj7u7isDqebzAhSMmhjjmYQtquiF6-KgHheVMlow8Gs0Rufoc8kZcpWl-QcwIVAvAxOuMGtULur75gZqd6QM1XsR6yqgm7g9u9AgB5zkciBUSj-yUsQSAI_yt8WioHwbp_anRUoTj5g3StabQ2g00-">
+</div>
+<h1 class="font-display-lg text-display-lg font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent !text-[24px]">Kisan Net</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[28px]">notifications</span>
+</button>
+</header>
+<main class="px-container-padding pt-gutter pb-40 max-w-5xl mx-auto">
+<!-- Header Section -->
+<section class="mb-section-margin">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background mb-1">Connected Devices</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Manage 12 devices currently active on your network.</p>
+</section>
+<!-- Connectivity Hero / Stats (Glassmorphic) -->
+<div class="glass-card rounded-[32px] p-6 mb-card-gap flex flex-wrap gap-6 items-center justify-between border-primary/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">router</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse active-glow"></span>
+<span class="font-title-md text-title-md !text-[16px]">Kisan_Net_5G_Ext</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Gateway Status: Optimal</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="text-right">
+<p class="font-mono-data text-mono-data text-primary">↑ 14.2 Mbps</p>
+<p class="font-mono-data text-mono-data text-secondary">↓ 128.5 Mbps</p>
+</div>
+</div>
+</div>
+<!-- Devices Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-card-gap">
+<!-- Device Card 1: Active Smartphone -->
+<div class="glass-card rounded-[28px] p-5 flex flex-col justify-between group transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">smartphone</span>
+</div>
+<div class="px-3 py-1 rounded-full bg-primary/10 text-primary font-label-caps text-[10px] uppercase tracking-widest flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        Active
+                    </div>
+</div>
+<h3 class="font-title-md text-title-md mb-1">iPhone 15 Pro</h3>
+<div class="space-y-0.5">
+<p class="font-mono-data text-mono-data text-outline text-[12px]">192.168.1.14</p>
+<p class="font-mono-data text-mono-data text-outline text-[12px]">MAC: 4A:55:BC:92:11:00</p>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">signal_cellular_4_bar</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">-42 dBm (Excellent)</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex gap-2">
+<button class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors" title="Pause Internet">
+<span class="material-symbols-outlined text-[20px]">pause_circle</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" title="Rename Device">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<button class="px-4 py-2 rounded-full border-1.5 border-outline-variant text-outline font-label-caps text-[11px] hover:bg-error hover:text-white hover:border-error transition-all active:scale-95">
+                    BLOCK
+                </button>
+</div>
+</div>
+<!-- Device Card 2: Laptop -->
+<div class="glass-card rounded-[28px] p-5 flex flex-col justify-between group transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">laptop_mac</span>
+</div>
+<div class="px-3 py-1 rounded-full bg-primary/10 text-primary font-label-caps text-[10px] uppercase tracking-widest flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        Active
+                    </div>
+</div>
+<h3 class="font-title-md text-title-md mb-1">MacBook Air M2</h3>
+<div class="space-y-0.5">
+<p class="font-mono-data text-mono-data text-outline text-[12px]">192.168.1.10</p>
+<p class="font-mono-data text-mono-data text-outline text-[12px]">MAC: F0:18:98:2D:44:A2</p>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">signal_cellular_4_bar</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">-55 dBm (Good)</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex gap-2">
+<button class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">pause_circle</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<button class="px-4 py-2 rounded-full border-1.5 border-outline-variant text-outline font-label-caps text-[11px] hover:bg-error hover:text-white hover:border-error transition-all">
+                    BLOCK
+                </button>
+</div>
+</div>
+<!-- Device Card 3: Paused / Inactive -->
+<div class="glass-card rounded-[28px] p-5 flex flex-col justify-between group transition-all duration-300 opacity-80 hover:opacity-100 hover:shadow-2xl">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[28px]">tv</span>
+</div>
+<div class="px-3 py-1 rounded-full bg-surface-container-highest text-outline font-label-caps text-[10px] uppercase tracking-widest flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                        Inactive
+                    </div>
+</div>
+<h3 class="font-title-md text-title-md mb-1">Living Room TV</h3>
+<div class="space-y-0.5">
+<p class="font-mono-data text-mono-data text-outline text-[12px]">192.168.1.102</p>
+<p class="font-mono-data text-mono-data text-outline text-[12px]">MAC: 00:E0:4C:68:01:AF</p>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant text-[18px]">signal_cellular_0_bar</span>
+<span class="font-label-caps text-label-caps text-outline-variant">Disconnected</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex gap-2">
+<button class="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" title="Resume Internet">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<button class="px-4 py-2 rounded-full border-1.5 border-outline-variant text-outline font-label-caps text-[11px] hover:bg-error hover:text-white hover:border-error transition-all">
+                    BLOCK
+                </button>
+</div>
+</div>
+<!-- Add Device Placeholder -->
+<button class="border-2 border-dashed border-primary/30 rounded-[28px] p-5 flex flex-col items-center justify-center gap-4 hover:bg-primary/5 transition-all group min-h-[220px]">
+<div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</div>
+<span class="font-title-md text-title-md text-primary/70">Add New Device</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="bg-surface/85 backdrop-blur-xl border-t border-white/20 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 z-50 rounded-t-[32px]"><a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#"><span class="material-symbols-outlined">home</span><span class="font-label-caps text-[10px] uppercase mt-1">Home</span></a><a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#"><span class="material-symbols-outlined">bar_chart</span><span class="font-label-caps text-[10px] uppercase mt-1">Usage</span></a><div class="flex-1 flex justify-center -translate-y-4"><a class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex flex-col items-center justify-center shadow-[0_8px_20px_rgba(16,185,129,0.3)] active:scale-90 transition-transform duration-300 ease-out" href="#"><span class="material-symbols-outlined">router</span><span class="font-label-caps text-[9px] uppercase -mt-0.5">Router</span></a></div><a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#"><span class="material-symbols-outlined">payments</span><span class="font-label-caps text-[10px] uppercase mt-1">Billing</span></a><a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#"><span class="material-symbols-outlined">person</span><span class="font-label-caps text-[10px] uppercase mt-1">Profile</span></a></nav>
+<script>
+    // Simple micro-interaction for buttons
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            if(this.classList.contains('active:scale-95')) return;
+            this.classList.add('scale-95');
+            setTimeout(() => this.classList.remove('scale-95'), 150);
+        });
+    });
+
+    // Toggle Active/Inactive state (UI demo)
+    function toggleDeviceState(btn) {
+        const card = btn.closest('.glass-card');
+        const badge = card.querySelector('.font-label-caps.uppercase.tracking-widest');
+        const dot = badge.querySelector('span');
+        
+        if (badge.textContent.includes('Active')) {
+            badge.classList.remove('bg-primary/10', 'text-primary');
+            badge.classList.add('bg-surface-container-highest', 'text-outline');
+            dot.classList.replace('bg-primary', 'bg-outline');
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Inactive';
+            btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">play_circle</span>';
+            card.classList.add('opacity-80');
+        } else {
+            badge.classList.add('bg-primary/10', 'text-primary');
+            badge.classList.remove('bg-surface-container-highest', 'text-outline');
+            dot.classList.replace('bg-outline', 'bg-primary');
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Active';
+            btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">pause_circle</span>';
+            card.classList.remove('opacity-80');
+        }
+    }
+
+    document.querySelectorAll('button[title="Pause Internet"], button[title="Resume Internet"]').forEach(btn => {
+        btn.onclick = () => toggleDeviceState(btn);
+    });
+</script>
+
+
+</body></html>

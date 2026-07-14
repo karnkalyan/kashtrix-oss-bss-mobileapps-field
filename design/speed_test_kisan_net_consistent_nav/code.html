@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kisan Net - Speed Test</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        @keyframes gauge-flow {
+            0% { stroke-dashoffset: 283; }
+            100% { stroke-dashoffset: 70; }
+        }
+        .animate-gauge {
+            transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .speed-gradient {
+            background: linear-gradient(135deg, #00bcd4 0%, #64a1ff 100%);
+        }
+        .pulse-ring {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.05); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#00bcd4",
+                        "secondary-container": "#64a1ff",
+                        "on-primary-container": "#004650",
+                        "on-surface-variant": "#3c494c",
+                        "surface-container-low": "#f2f4f6",
+                        "outline": "#6c797c",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#a9c7ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#273492",
+                        "on-primary-fixed-variant": "#004e59",
+                        "outline-variant": "#bbc9cc",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#303c9a",
+                        "tertiary-fixed-dim": "#bcc2ff",
+                        "on-tertiary-fixed": "#000c62",
+                        "primary-fixed": "#a1efff",
+                        "primary": "#006876",
+                        "secondary": "#005db7",
+                        "surface-tint": "#006876",
+                        "on-background": "#191c1e",
+                        "primary-fixed-dim": "#44d8f1",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "inverse-primary": "#44d8f1",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#00468c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#001f25",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed": "#001b3d",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-surface": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-fixed": "#d6e3ff",
+                        "tertiary-fixed": "#dfe0ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#4955b3",
+                        "surface-dim": "#d8dadc",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#99a4ff",
+                        "on-secondary-container": "#003670"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "20px",
+                        "container-padding": "24px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "section-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "mono-data": ["Geist"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen font-body-lg flex flex-col items-center">
+<!-- Top App Bar -->
+<header class="docked full-width top-0 sticky z-50 bg-surface/70 backdrop-blur-xl border-b border-white/20 shadow-[0_10px_40px_rgba(21,101,192,0.04)] flex justify-between items-center px-container-padding py-unit w-full max-w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A hyper-realistic studio portrait of a professional modern user, soft cinematic lighting, minimalist aesthetic with neutral tones, high-end photography style, clean composition focusing on a friendly and tech-savvy persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs7jeC6tX9I0pud4hFM7jP48V1Dj5htH-nmItz2ugZkOEWLK6QtyJOx7_1W2ktTs4hDV72OOMwzVE5gOGwtpm642USEpCUBdyVgeJevRmJfg3jDOtEIxe5BW8ioDUg5J4c2d9_U7vu1AuACcMzYA83ConvdSrxP5KqqTqt9e9eHMMFIoX_dRgwvclNbMHjx1Vpx8Cpvx-zhwQYOcwDvnZqLvR9GuS-J6GKMrMdEqHqZqyW49bzGjEGiVNVOYNIPNAA6soR8u0HoCIG"/>
+</div>
+<span class="font-display-lg text-title-md font-bold text-primary">Kisan Net</span>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-md px-container-padding flex-1 flex flex-col gap-section-margin pb-32 pt-8">
+<!-- Animated Speedometer Section -->
+<section class="relative flex flex-col items-center justify-center py-8">
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Circular Track -->
+<svg class="absolute w-full h-full -rotate-90 transform" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="6"></circle>
+<circle class="animate-gauge" cx="50" cy="50" fill="none" id="progress-ring" r="45" stroke="url(#speed-gradient)" stroke-dasharray="283" stroke-dashoffset="283" stroke-linecap="round" stroke-width="8"></circle>
+<defs>
+<lineargradient id="speed-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#10B981"></stop>
+<stop offset="100%" stop-color="#059669"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Speed Display -->
+<div class="text-center z-10 flex flex-col items-center">
+<span class="font-display-lg text-display-lg text-on-surface" id="speed-value">0.0</span>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest">Mbps</span>
+</div>
+<!-- Animated Pulse Background -->
+<div class="absolute inset-0 pulse-ring rounded-full bg-primary/5 -z-10"></div>
+</div>
+<div class="mt-8 w-full">
+<button class="w-full py-5 rounded-xl text-on-primary font-title-md shadow-lg shadow-primary-container/20 hover:opacity-90 active:scale-95 transition-all duration-300" id="start-test" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);">
+                    Start Test
+                </button>
+</div>
+</section>
+<!-- Gauges Grid -->
+<section class="grid grid-cols-2 gap-card-gap">
+<div class="glass-card rounded-3xl p-5 flex flex-col gap-2 shadow-[0_10px_40px_rgba(21,101,192,0.04)]" style="box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.05); background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5);">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="color: #10B981; font-variation-settings: 'FILL' 1;">download</span>
+<span class="font-label-caps text-label-caps text-outline">DOWNLOAD</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-title-md text-title-md" id="download-val">--</span>
+<span class="text-[10px] text-outline font-label-caps">MBPS</span>
+</div>
+</div>
+<div class="glass-card rounded-3xl p-5 flex flex-col gap-2 shadow-[0_10px_40px_rgba(21,101,192,0.04)]" style="box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.05); background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5);">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container" style="color: #10B981; font-variation-settings: 'FILL' 1;">upload</span>
+<span class="font-label-caps text-label-caps text-outline">UPLOAD</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-title-md text-title-md" id="upload-val">--</span>
+<span class="text-[10px] text-outline font-label-caps">MBPS</span>
+</div>
+</div>
+</section>
+<!-- Stats Bar -->
+<section class="glass-card rounded-3xl p-6 grid grid-cols-3 divide-x divide-outline-variant/30 shadow-[0_10px_40px_rgba(21,101,192,0.04)]" style="box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.05); background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5);">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-caps text-label-caps text-outline">PING</span>
+<span class="font-mono-data text-mono-data text-primary">12 ms</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-caps text-label-caps text-outline">JITTER</span>
+<span class="font-mono-data text-mono-data text-secondary">4 ms</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-caps text-label-caps text-outline">LOSS</span>
+<span class="font-mono-data text-mono-data">0.0%</span>
+</div>
+</section>
+<!-- History Section -->
+<section class="flex flex-col gap-4">
+<div class="flex justify-between items-center px-2">
+<h2 class="font-title-md text-title-md">Recent History</h2>
+<button class="text-primary font-label-caps text-label-caps">VIEW ALL</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- History Item 1 -->
+<div class="flex items-center justify-between p-4 bg-white/50 rounded-2xl border border-white/40">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center" style="background-color: rgba(16, 185, 129, 0.1);">
+<span class="material-symbols-outlined text-primary-container" style="color: #10B981;">wifi</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg font-semibold text-on-surface">Home Wi-Fi</span>
+<span class="text-[12px] text-outline">Oct 24, 2023 • 09:45 AM</span>
+</div>
+</div>
+<div class="text-right">
+<div class="font-mono-data text-on-surface">452.8 <span class="text-[10px] text-outline">Mbps</span></div>
+<div class="text-[10px] text-primary-container font-label-caps uppercase" style="color: #10B981;">Excellent</div>
+</div>
+</div>
+<!-- History Item 2 -->
+<div class="flex items-center justify-between p-4 bg-white/50 rounded-2xl border border-white/40">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container">network_cell</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg font-semibold text-on-surface">5G Cellular</span>
+<span class="text-[12px] text-outline">Oct 23, 2023 • 11:20 PM</span>
+</div>
+</div>
+<div class="text-right">
+<div class="font-mono-data text-on-surface">124.5 <span class="text-[10px] text-outline">Mbps</span></div>
+<div class="text-[10px] text-secondary-container font-label-caps uppercase">Very Good</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="bg-surface/85 backdrop-blur-xl border-t border-white/20 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 z-50 rounded-t-[32px]"><a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Usage</span>
+</a>
+<div class="flex-1 flex justify-center -translate-y-4">
+<a class="w-16 h-16 rounded-full bg-gradient-to-br text-white flex flex-col items-center justify-center shadow-[0_8px_20px_rgba(16,185,129,0.3)] active:scale-90 transition-transform duration-300 ease-out" href="#" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+<span class="material-symbols-outlined">router</span>
+<span class="font-label-caps text-[9px] uppercase -mt-0.5">Router</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline p-2 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] uppercase mt-1">Profile</span>
+</a></nav>
+<script>
+        const startBtn = document.getElementById('start-test');
+        const speedVal = document.getElementById('speed-value');
+        const progressRing = document.getElementById('progress-ring');
+        const downloadVal = document.getElementById('download-val');
+        const uploadVal = document.getElementById('upload-val');
+
+        let isTesting = false;
+
+        startBtn.addEventListener('click', () => {
+            if (isTesting) return;
+            isTesting = true;
+            
+            startBtn.innerText = 'Testing...';
+            startBtn.classList.add('opacity-50');
+            
+            // Simulation logic
+            runTest();
+        });
+
+        function runTest() {
+            let download = 0;
+            const targetDownload = (Math.random() * 400 + 100).toFixed(1);
+            
+            // Phase 1: Download
+            const downloadInterval = setInterval(() => {
+                download += Math.random() * 15;
+                if (download >= targetDownload) {
+                    download = targetDownload;
+                    clearInterval(downloadInterval);
+                    downloadVal.innerText = download;
+                    
+                    // Phase 2: Upload
+                    setTimeout(runUploadTest, 500);
+                }
+                updateUI(download, targetDownload, 400);
+            }, 50);
+        }
+
+        function runUploadTest() {
+            let upload = 0;
+            const targetUpload = (Math.random() * 80 + 20).toFixed(1);
+            
+            const uploadInterval = setInterval(() => {
+                upload += Math.random() * 5;
+                if (upload >= targetUpload) {
+                    upload = targetUpload;
+                    clearInterval(uploadInterval);
+                    uploadVal.innerText = upload;
+                    
+                    // Reset
+                    isTesting = false;
+                    startBtn.innerText = 'Start Test';
+                    startBtn.classList.remove('opacity-50');
+                }
+                updateUI(upload, targetUpload, 100);
+            }, 50);
+        }
+
+        function updateUI(val, target, max) {
+            speedVal.innerText = val.toFixed(1);
+            const radius = 45;
+            const circumference = 2 * Math.PI * radius;
+            const offset = circumference - (val / max) * circumference;
+            progressRing.style.strokeDashoffset = Math.max(0, offset);
+        }
+    </script>
+</body></html>
